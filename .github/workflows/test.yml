@@ -1,0 +1,39 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  perl:
+    name: perl ${{ matrix.perl }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        perl: ['5.14', '5.24', '5.32', '5.40']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: ${{ matrix.perl }}
+      - run: cpanm --quiet ExtUtils::MakeMaker
+      - run: cpanm --quiet --installdeps --notest .
+      - run: perl Makefile.PL
+      - run: make test
+      - run: make distcheck
+      - run: make disttest
+      - run: cpanm --quiet Test::Pod && prove -l xt
+        if: matrix.perl == '5.40'
+
+  # One stable check name for branch protection, whatever the matrix holds.
+  test:
+    if: always()
+    needs: perl
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.perl.result }}" = "success"

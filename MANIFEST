@@ -1,0 +1,17 @@
+Changes
+examples/lookup.pl
+lib/WebService/IPWho.pm
+lib/WebService/IPWho/Error.pm
+lib/WebService/IPWho/Result.pm
+LICENSE
+Makefile.PL
+MANIFEST			This list of files
+MANIFEST.SKIP
+README.md
+t/00-load.t
+t/10-client.t
+t/20-http.t
+t/fixtures/bulk.json
+t/fixtures/lookup.json
+t/fixtures/sparse.json
+t/lib/MockUA.pm
