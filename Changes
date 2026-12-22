@@ -1,0 +1,6 @@
+Revision history for WebService-IPWho
+
+0.01  Unreleased
+    - First release: lookup, me and bulk for the IPWho.org API.
+    - API key sent in the X-API-Key header; redirects are never followed.
+    - Errors are WebService::IPWho::Error objects, with the key removed.

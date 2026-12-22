@@ -1,0 +1,11 @@
+blib/
+pm_to_blib
+Makefile
+Makefile.old
+MYMETA.*
+MANIFEST.bak
+WebService-IPWho-*/
+WebService-IPWho-*.tar.gz
+*.swp
+.env
+*.key
